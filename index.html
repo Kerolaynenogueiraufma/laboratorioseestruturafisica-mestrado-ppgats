@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infraestrutura Laboratorial — Mestrado em Ciências Ambientais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2ED;
+  --surface: #FFFFFF;
+  --surface2: #EDE9E2;
+  --border: #D6D0C6;
+  --text: #1A1814;
+  --text2: #5C574F;
+  --text3: #9C9488;
+  --accent: #2D6B4A;
+  --accent-light: #D4EAD8;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.hero{background:var(--accent);padding:3rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.06) 0%,transparent 60%)}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1rem;border:1px solid rgba(255,255,255,.2)}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:#fff;line-height:1.2;margin-bottom:.6rem}
+.hero p{font-size:15px;color:rgba(255,255,255,.75);max-width:520px;margin:0 auto}
+.container{max-width:700px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.orientacao{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.5rem;margin-bottom:1.25rem;border-left:4px solid var(--accent)}
+.orientacao p{font-size:13px;color:var(--text2);line-height:1.7}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1rem}
+.sect-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.field-label{font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px;margin-top:1rem;display:flex;align-items:center;gap:6px}
+.field-label:first-of-type{margin-top:0}
+.required{color:#C0392B}
+.hint{font-size:11px;color:var(--text3);font-weight:400;margin-left:4px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid-2{grid-template-columns:1fr}}
+input[type=text]{width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);transition:border-color .15s}
+input[type=text]:focus{outline:none;border-color:var(--accent);background:#fff}
+input[type=text]::placeholder{color:var(--text3)}
+textarea{width:100%;border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg);resize:vertical;transition:border-color .15s;line-height:1.6}
+textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+textarea::placeholder{color:var(--text3)}
+.linha-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.linha-btn{padding:6px 13px;border-radius:20px;border:1px solid var(--border);font-size:12px;font-weight:500;cursor:pointer;background:var(--bg);color:var(--text2);transition:all .15s;font-family:'DM Sans',sans-serif}
+.linha-btn:hover{border-color:var(--accent);color:var(--accent)}
+.linha-btn.sel{background:var(--accent-light);border-color:var(--accent);color:#1D5235}
+.divider{height:1px;background:var(--border);margin:1.25rem 0}
+.step-num{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.step-header p{font-size:14px;font-weight:600;color:var(--text)}
+.btn{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:15px;font-weight:600;cursor:pointer;transition:all .18s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:.5rem}
+.btn:hover{background:#235A3C;transform:translateY(-1px);box-shadow:0 4px 16px rgba(45,107,74,.25)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{background:var(--text3);cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.toast{background:#1D5235;color:#fff;border-radius:var(--radius);padding:12px 16px;font-size:13px;display:none;align-items:center;gap:10px;margin-top:1rem;animation:fadeIn .3s}
+.toast svg{width:18px;height:18px;stroke:#7ECC9A;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.footer{text-align:center;padding:2rem;font-size:12px;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Mestrado em Ambiente, Tecnologia e Sociedade</div>
+  <h1>Infraestrutura Laboratorial</h1>
+  <p>Descrição dos laboratórios, núcleos e grupos de pesquisa vinculados ao programa.</p>
+</div>
+
+<div class="container">
+
+  <div class="orientacao">
+    <p>Cada docente pesquisador deve apresentar uma descrição detalhada da infraestrutura laboratorial sob sua responsabilidade, destacando sua vinculação com a(s) linha(s) de pesquisa do Programa de Pós-Graduação em <strong>Ambiente, Tecnologia e Sociedade</strong>. As informações permitirão evidenciar a capacidade instalada do Programa para apoiar as atividades acadêmicas, científicas e tecnológicas — Área 49, Ciências Ambientais.</p>
+  </div>
+
+  <!-- 1. IDENTIFICAÇÃO -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <p>Identificação do docente</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <p class="field-label">Nome completo <span class="required">*</span></p>
+        <input type="text" id="nome" placeholder="Prof(a). Dr(a). ...">
+      </div>
+      <div>
+        <p class="field-label">Instituição</p>
+        <input type="text" id="inst" placeholder="Ex.: UFMA — Campus Codó">
+      </div>
+    </div>
+    <p class="field-label">Linha(s) de pesquisa do Programa <span class="required">*</span></p>
+    <div class="linha-btns">
+      <button class="linha-btn" onclick="this.classList.toggle('sel')">Biodiversidade</button>
+      <button class="linha-btn" onclick="this.classList.toggle('sel')">Tecnologia Ambiental</button>
+      <button class="linha-btn" onclick="this.classList.toggle('sel')">Sustentabilidade e Meio Ambiente</button>
+    </div>
+  </div>
+
+  <!-- 2. IDENTIFICAÇÃO DO LABORATÓRIO -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <p>Identificação do laboratório / núcleo / grupo</p>
+    </div>
+    <p class="field-label">Nome do laboratório, núcleo ou grupo de pesquisa <span class="required">*</span></p>
+    <input type="text" id="lab-nome" placeholder="Ex.: Laboratório de Ecologia Aquática — LEA">
+
+    <p class="field-label">Objetivos e área de atuação <span class="hint">— descreva o foco principal</span></p>
+    <textarea id="lab-objetivos" rows="4" placeholder="Ex.: O laboratório tem como objetivo desenvolver pesquisas sobre qualidade de águas superficiais e biodiversidade aquática em ecossistemas do Nordeste..."></textarea>
+  </div>
+
+  <!-- 3. EQUIPAMENTOS E INFRAESTRUTURA -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <p>Equipamentos e infraestrutura disponíveis</p>
+    </div>
+    <p class="field-label">Principais equipamentos <span class="hint">— liste os principais</span></p>
+    <textarea id="equipamentos" rows="5" placeholder="Ex.: Espectrofotômetro UV-Vis, cromatógrafo a gás (GC-MS), microscópio óptico com câmera, estufa de secagem, autoclave, centrífuga refrigerada..."></textarea>
+
+    <p class="field-label">Técnicas, metodologias e análises que podem ser desenvolvidas</p>
+    <textarea id="tecnicas" rows="4" placeholder="Ex.: Análises físico-químicas de água, identificação de macroinvertebrados bentônicos, extração de DNA ambiental, bioensaios de toxicidade..."></textarea>
+  </div>
+
+  <!-- 4. CAPACIDADE E ATIVIDADES -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <p>Capacidade e atividades do laboratório</p>
+    </div>
+    <p class="field-label">Capacidade de atendimento ao ensino, pesquisa e extensão</p>
+    <textarea id="capacidade" rows="3" placeholder="Ex.: O laboratório comporta até 12 pesquisadores simultaneamente e atende disciplinas de graduação e pós-graduação, além de projetos de extensão com comunidades ribeirinhas..."></textarea>
+
+    <p class="field-label">Projetos de pesquisa em andamento</p>
+    <textarea id="projetos" rows="4" placeholder="Ex.: 1. Biomonitoramento de rios do Maranhão (FAPEMA, 2023–2025)&#10;2. Avaliação de contaminantes emergentes em mananciais urbanos (CNPq, 2024–2026)..."></textarea>
+
+    <p class="field-label">Contribuições para a formação de discentes do mestrado</p>
+    <textarea id="formacao" rows="3" placeholder="Ex.: O laboratório já orientou 8 dissertações de mestrado, oferece suporte técnico a pesquisas de discentes e promove treinamentos em metodologias específicas..."></textarea>
+  </div>
+
+  <!-- 5. VINCULAÇÃO COM O PROGRAMA -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">5</div>
+      <p>Vinculação com o programa</p>
+    </div>
+    <p class="field-label">Relação direta com a linha de pesquisa do Programa</p>
+    <textarea id="vinculacao" rows="4" placeholder="Ex.: O laboratório está diretamente vinculado à linha de Biodiversidade, contribuindo com dados sobre a qualidade ambiental de ecossistemas aquáticos e servindo de base para dissertações sobre bioindicadores..."></textarea>
+
+    <p class="field-label">Potencial para pesquisas interdisciplinares, inovação e parcerias institucionais</p>
+    <textarea id="potencial" rows="4" placeholder="Ex.: O laboratório possui parceria com a UFPI e EMBRAPA para estudos integrados de uso da terra e qualidade hídrica, com potencial para desenvolvimento de tecnologias de baixo custo para monitoramento ambiental..."></textarea>
+  </div>
+
+  <!-- 6. INFORMAÇÕES COMPLEMENTARES -->
+  <div class="card">
+    <div class="step-header">
+      <div class="step-num">6</div>
+      <p>Informações complementares</p>
+    </div>
+    <p class="field-label">Outras informações relevantes <span class="hint">— opcional</span></p>
+    <textarea id="complementar" rows="3" placeholder="Certificações, acreditações, convênios, publicações geradas, prêmios ou qualquer outra informação que valorize a infraestrutura..."></textarea>
+  </div>
+
+  <button class="btn" id="btn-submit" onclick="submitForm()">
+    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    Enviar descrição
+  </button>
+  <div class="toast" id="ok-toast">
+    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="ok-msg">Descrição enviada com sucesso!</span>
+  </div>
+
+</div>
+
+<div class="footer">Formulário de infraestrutura laboratorial — Mestrado em Ambiente, Tecnologia e Sociedade</div>
+
+<script>
+const FORMSPREE = 'https://formspree.io/f/mdajepvq';
+
+async function submitForm() {
+  const nome = document.getElementById('nome').value.trim();
+  if (!nome) { alert('Por favor, informe seu nome.'); return; }
+
+  const linhas = [...document.querySelectorAll('.linha-btn.sel')].map(b => b.textContent).join(', ');
+  if (!linhas) { alert('Selecione ao menos uma linha de pesquisa.'); return; }
+
+  const labNome = document.getElementById('lab-nome').value.trim();
+  if (!labNome) { alert('Informe o nome do laboratório, núcleo ou grupo.'); return; }
+
+  const btn = document.getElementById('btn-submit');
+  btn.textContent = 'Enviando...'; btn.disabled = true;
+
+  const payload = {
+    tipo: 'INFRAESTRUTURA LABORATORIAL',
+    nome,
+    instituicao: document.getElementById('inst').value.trim(),
+    linhas_pesquisa: linhas,
+    laboratorio_nome: labNome,
+    objetivos_area: document.getElementById('lab-objetivos').value.trim(),
+    equipamentos: document.getElementById('equipamentos').value.trim(),
+    tecnicas_metodologias: document.getElementById('tecnicas').value.trim(),
+    capacidade_atendimento: document.getElementById('capacidade').value.trim(),
+    projetos_andamento: document.getElementById('projetos').value.trim(),
+    contribuicoes_discentes: document.getElementById('formacao').value.trim(),
+    vinculacao_linha_pesquisa: document.getElementById('vinculacao').value.trim(),
+    potencial_interdisciplinar: document.getElementById('potencial').value.trim(),
+    informacoes_complementares: document.getElementById('complementar').value.trim()
+  };
+
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar descrição';
+    btn.disabled = false;
+
+    if (res.ok) {
+      const toast = document.getElementById('ok-toast');
+      document.getElementById('ok-msg').textContent = `Descrição de ${nome} enviada com sucesso!`;
+      toast.style.display = 'flex';
+      setTimeout(() => {
+        document.querySelectorAll('input[type=text]').forEach(el => el.value = '');
+        document.querySelectorAll('textarea').forEach(el => el.value = '');
+        document.querySelectorAll('.linha-btn').forEach(b => b.classList.remove('sel'));
+        toast.style.display = 'none';
+      }, 5000);
+    } else {
+      alert('Erro ao enviar. Tente novamente.');
+    }
+  } catch(e) {
+    btn.innerHTML = '<svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Enviar descrição';
+    btn.disabled = false;
+    alert('Erro de conexão. Verifique sua internet e tente novamente.');
+  }
+}
+</script>
+</body>
+</html>
